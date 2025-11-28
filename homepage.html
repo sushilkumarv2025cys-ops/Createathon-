@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student info</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .main {
+      width: 400px;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #0043af;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #033ab0;
+    }
+  </style>
+
+  <script>
+    function validateEnrollment() {
+      const name = document.getElementById("name").value.trim();
+      const age = document.getElementById("age").value.trim();
+      const gender = document.getElementById("gender").value;
+      const dept = document.getElementById("dept").value.trim();
+      const year = document.getElementById("year").value;
+      if (name === "" || age === "" || dept === "" || gender === "" || year === "") {
+        alert("Please fill in all required fields.");
+        return false;
+      }
+
+      if (isNaN(age) || age < 16 || age > 60) {
+        alert("Please enter a valid age between 16 and 60.");
+        return false;
+      }
+
+      window.location.href = "page2.html";
+      return false;
+    }
+  </script>
+</head>
+<body>
+
+<div class="main">
+  <form onsubmit="return validateEnrollment()">
+    <h2>Student Enrollment</h2>
+
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="number" id="age" placeholder="Age" required>
+
+    <select id="gender" required>
+      <option value="">Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <input type="text" id="dept" placeholder="Department (e.g., Computer Science)" required>
+
+    <select id="year" required>
+      <option value="">Select Year of Study</option>
+      <option value="1">First</option>
+      <option value="2">Second </option>
+      <option value="3">Third</option>
+      <option value="4">Fourth</option>
+    </select>
+
+    <button type="submit">Enroll now</button>
+  </form>
+</div>
+
+</body>
+</html>
